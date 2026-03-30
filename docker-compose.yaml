@@ -1,0 +1,11 @@
+version: "3.8"
+services:
+  ppocr2onnx:
+    build: .
+    image: ppocr2onnx:latest
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./data/:/workspace/   
+    command: bash
